@@ -1,0 +1,294 @@
+/* ==========================================================================
+   GlassFlow Pro: questionário para o especialista
+   Convenção de nomes: BEM (bloco__elemento--modificador)
+   Índice:
+     1. Variáveis (tema claro e escuro)
+     2. Base
+     3. Layout da página e cabeçalho
+     4. Campos de formulário
+     5. Blocos e perguntas
+     6. Barra de ações e botões
+     7. Utilitários
+   ========================================================================== */
+
+
+/* 1. VARIÁVEIS
+   Todas as cores ficam aqui: para mudar o visual, altere só este trecho.
+   -------------------------------------------------------------------------- */
+:root {
+  --cor-fundo: #eef3f2;
+  --cor-superficie: #ffffff;
+  --cor-texto: #14282b;
+  --cor-texto-suave: #566a6d;
+  --cor-borda: #cfdcdb;
+  --cor-destaque: #0d6b73;
+  --cor-sobre-destaque: #ffffff;   /* texto sobre fundo de destaque */
+  --cor-nota-fundo: #fff3c4;       /* faixa amarela: "hoje no app" */
+  --cor-nota-texto: #5c4a00;
+  --cor-titulo-bloco: #173e5f;     /* cabeçalho azul de cada bloco */
+  --cor-resposta-fundo: #f4faf6;   /* coluna verde: resposta */
+  --cor-resposta-borda: #2e9e63;
+
+  --raio: 8px;
+  --largura-max: 820px;
+  --fonte-texto: "Segoe UI", system-ui, sans-serif;
+  --fonte-titulo: Georgia, "Times New Roman", serif;
+}
+
+/* Tema escuro: ativado automaticamente conforme a preferência do sistema */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-fundo: #0f1b1d;
+    --cor-superficie: #16282b;
+    --cor-texto: #e4f0ee;
+    --cor-texto-suave: #9bb2b4;
+    --cor-borda: #2b4448;
+    --cor-destaque: #4cc0c9;
+    --cor-sobre-destaque: #062124;
+    --cor-nota-fundo: #3b3310;
+    --cor-nota-texto: #f2e3a0;
+    --cor-titulo-bloco: #1d4a6e;
+    --cor-resposta-fundo: #1a3329;
+  }
+}
+
+
+/* 2. BASE
+   -------------------------------------------------------------------------- */
+/* box-sizing: border-box faz padding/borda contarem dentro da largura */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: 1rem/1.55 var(--fonte-texto);
+}
+
+/* Foco visível para quem navega pelo teclado (acessibilidade) */
+:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+
+/* 3. LAYOUT DA PÁGINA E CABEÇALHO
+   -------------------------------------------------------------------------- */
+.pagina {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  /* padding-bottom grande: evita que a barra fixa cubra o último campo */
+  padding: 2rem 1rem 6rem;
+}
+
+.cabecalho__titulo {
+  margin: 0 0 0.5rem;
+  font: 700 2rem/1.15 var(--fonte-titulo);
+}
+
+.cabecalho__meta {
+  color: var(--cor-texto-suave);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.legenda__cor {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.4rem;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+.legenda__cor--nota     { background: var(--cor-nota-fundo); }
+.legenda__cor--resposta { background: var(--cor-resposta-borda); }
+
+
+/* 4. CAMPOS DE FORMULÁRIO
+   -------------------------------------------------------------------------- */
+.identificacao {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.campo {
+  display: block;
+}
+
+.campo__rotulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Estilo comum a inputs e textareas */
+.campo__entrada,
+.resposta {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: var(--cor-resposta-fundo);
+  color: inherit;
+  font: inherit;
+}
+
+
+/* 5. BLOCOS E PERGUNTAS
+   -------------------------------------------------------------------------- */
+.bloco {
+  margin: 1.5rem 0;
+  overflow: hidden; /* mantém os cantos arredondados nos filhos */
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.bloco__titulo {
+  margin: 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--cor-titulo-bloco);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Faixa amarela com o que o app faz hoje */
+.bloco__nota {
+  margin: 0;
+  padding: 0.75rem 1.1rem;
+  background: var(--cor-nota-fundo);
+  color: var(--cor-nota-texto);
+  font-size: 0.92rem;
+}
+
+.pergunta {
+  padding: 1rem 1.1rem;
+}
+/* Linha separadora entre perguntas consecutivas */
+.pergunta + .pergunta {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.pergunta__enunciado {
+  display: block;
+  font-weight: 600;
+}
+
+.pergunta__numero {
+  display: inline-block;
+  min-width: 2.2rem;
+  color: var(--cor-destaque);
+}
+
+/* Campo de resposta: borda verde à esquerda identifica onde escrever */
+.resposta {
+  min-height: 5.5rem;
+  resize: vertical;
+  border-left: 4px solid var(--cor-resposta-borda);
+}
+.resposta--ampla {
+  min-height: 8rem;
+}
+
+
+/* 6. BARRA DE AÇÕES E BOTÕES
+   -------------------------------------------------------------------------- */
+.barra {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  padding: 0.7rem 1rem;
+  background: var(--cor-superficie);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.barra__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+}
+
+.barra__progresso {
+  flex: 1;
+  min-width: 140px;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.botao {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--cor-destaque);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.botao--primario {
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+.botao--secundario {
+  background: transparent;
+  color: var(--cor-destaque);
+}
+/* Permite usar <a class="botao"> (link) com a mesma aparência dos botões */
+a.botao {
+  display: inline-block;
+  text-decoration: none;
+}
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+
+/* 7. UTILITÁRIOS
+   -------------------------------------------------------------------------- */
+/* Honeypot: fora da tela, mas ainda presente no DOM para enganar robôs */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.aviso-noscript {
+  padding: 1rem;
+  background: var(--cor-nota-fundo);
+  color: var(--cor-nota-texto);
+  border-radius: var(--raio);
+}
+
+/* Telas estreitas (celular): campos de identificação em uma coluna */
+@media (max-width: 600px) {
+  .identificacao {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respeita quem desativou animações no sistema (não usamos hoje; fica pronto) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

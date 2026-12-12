@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlassFlow Pro: perguntas para o especialista</title>
+  <meta name="description" content="Questionário de validação das regras de corte, perfis, ferragens e preços do GlassFlow Pro.">
+
+  <!-- Estilos em arquivo próprio: facilita manutenção e cache do navegador -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!--
+    Scripts com "defer": são baixados em paralelo e executados só depois
+    que o HTML foi lido, na ordem abaixo. A ordem importa:
+    1) perguntas.js define os dados  2) app.js usa esses dados.
+    Scripts clássicos (e não módulos) para o arquivo também abrir com duplo clique.
+  -->
+  <script src="perguntas.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <main class="pagina">
+
+    <!-- Cabeçalho: título, autoria e instruções de uso -->
+    <header class="cabecalho">
+      <h1 class="cabecalho__titulo">GlassFlow Pro: perguntas para o especialista</h1>
+      <p class="cabecalho__meta">Preparado por Marcos · 10/12/2026</p>
+      <p>
+        São 28 perguntas em 8 blocos. Anote valores em milímetros e reais.
+        Se a resposta for "depende", escreva de quê depende: isso vira regra no sistema.
+      </p>
+
+      <!-- Legenda das cores usadas no formulário -->
+      <ul class="legenda">
+        <li class="legenda__item">
+          <span class="legenda__cor legenda__cor--nota" aria-hidden="true"></span>
+          O que o app faz hoje (suposição a confirmar)
+        </li>
+        <li class="legenda__item">
+          <span class="legenda__cor legenda__cor--resposta" aria-hidden="true"></span>
+          Campo para a resposta do especialista
+        </li>
+      </ul>
+    </header>
+
+    <!--
+      Formulário enviado por POST ao FormSubmit, que repassa os campos por e-mail.
+      Os nomes dos campos (atributo "name") viram os rótulos no e-mail recebido.
+
+      target="_blank": o envio abre em uma nova aba, e esta página continua aberta
+                       (o especialista não perde o que escreveu).
+      rel="noopener":  a aba nova não ganha acesso à página original (segurança).
+    -->
+    <form id="formulario" method="POST" target="_blank" rel="noopener"
+          action="https://formsubmit.co/marcosviniciussouzasilva07@gmail.com">
+
+      <!-- Configurações do FormSubmit (campos ocultos, começam com "_") -->
+      <input type="hidden" name="_subject" value="GlassFlow Pro: respostas do especialista">
+      <input type="hidden" name="_template" value="table">
+
+      <!-- Desativa a tela "Não sou um robô". Troque para "true" se divulgar o link publicamente -->
+      <input type="hidden" name="_captcha" value="false">
+
+      <!--
+        Página para onde o FormSubmit leva a pessoa após o envio. Precisa ser um endereço
+        absoluto, então o valor é preenchido pelo js/app.js (usa o endereço onde o site está).
+      -->
+      <input type="hidden" name="_next" id="campo-next" value="">
+
+      <!-- Honeypot anti-spam: humanos não veem; robôs preenchem e são descartados -->
+      <input type="text" name="_honey" class="honeypot" tabindex="-1"
+             autocomplete="off" aria-hidden="true">
+
+      <!-- Identificação de quem responde -->
+      <div class="identificacao">
+        <label class="campo">
+          <span class="campo__rotulo">Nome do especialista</span>
+          <input type="text" name="Especialista" class="campo__entrada"
+                 required autocomplete="name">
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">E-mail para contato (opcional)</span>
+          <input type="email" name="E-mail do especialista" class="campo__entrada"
+                 autocomplete="email">
+        </label>
+      </div>
+
+      <!-- Os 8 blocos de perguntas são criados pelo js/app.js a partir de js/perguntas.js -->
+      <div id="blocos"></div>
+      <noscript>
+        <p class="aviso-noscript">
+          Este formulário precisa de JavaScript ativado para exibir as perguntas.
+        </p>
+      </noscript>
+
+      <!-- Barra fixa no rodapé: progresso e ações -->
+      <div class="barra">
+        <div class="barra__conteudo">
+          <!-- aria-live: leitores de tela anunciam quando o contador muda -->
+          <span id="progresso" class="barra__progresso" aria-live="polite">0 de 28 respondidas</span>
+          <button type="button" id="btn-baixar" class="botao botao--secundario">
+            Baixar cópia (.txt)
+          </button>
+          <button type="submit" id="btn-enviar" class="botao botao--primario">
+            Enviar respostas
+          </button>
+        </div>
+      </div>
+    </form>
+
+  </main>
+</body>
+</html>
