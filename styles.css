@@ -1,6 +1,12 @@
 /* ==========================================================================
    GlassFlow Pro: questionário para o especialista
    Convenção de nomes: BEM (bloco__elemento--modificador)
+
+   Ideia visual: o assunto é vidro e medidas em milímetros. Por isso:
+     - o fundo lembra papel milimetrado, com reflexos de cor;
+     - cada bloco é uma "chapa de vidro" com uma régua de mm no cabeçalho;
+     - a barra de ações flutua sobre a página como um vidro translúcido.
+
    Índice:
      1. Variáveis (tema claro e escuro)
      2. Base
@@ -9,6 +15,7 @@
      5. Blocos e perguntas
      6. Barra de ações e botões
      7. Utilitários
+     8. Página de confirmação (obrigado.html)
    ========================================================================== */
 
 
@@ -16,39 +23,91 @@
    Todas as cores ficam aqui: para mudar o visual, altere só este trecho.
    -------------------------------------------------------------------------- */
 :root {
-  --cor-fundo: #eef3f2;
-  --cor-superficie: #ffffff;
-  --cor-texto: #14282b;
-  --cor-texto-suave: #566a6d;
-  --cor-borda: #cfdcdb;
-  --cor-destaque: #0d6b73;
+  /* Superfícies e texto */
+  --cor-fundo: #e8f0ef;
+  --cor-superficie: rgba(255, 255, 255, 0.82);
+  --cor-texto: #10282b;
+  --cor-texto-suave: #4f6669;
+  --cor-borda: #c3d6d5;
+
+  /* Destaque principal (verde-azulado, cor de vidro) */
+  --cor-destaque: #0b6a73;
+  --cor-destaque-escuro: #084a55;
+  --cor-destaque-suave: #d5eceb;   /* fundo do número da pergunta */
   --cor-sobre-destaque: #ffffff;   /* texto sobre fundo de destaque */
-  --cor-nota-fundo: #fff3c4;       /* faixa amarela: "hoje no app" */
-  --cor-nota-texto: #5c4a00;
-  --cor-titulo-bloco: #173e5f;     /* cabeçalho azul de cada bloco */
-  --cor-resposta-fundo: #f4faf6;   /* coluna verde: resposta */
+  --cor-foco: rgba(11, 106, 115, 0.22);
+
+  /* Faixa "hoje no app" (amarela) */
+  --cor-nota-fundo: #fff2bf;
+  --cor-nota-texto: #5a4600;
+  --cor-nota-borda: #e0b63a;
+
+  /* Cabeçalho do bloco (azul profundo para teal) */
+  --cor-titulo-bloco-1: #15385a;
+  --cor-titulo-bloco-2: #0b5f6b;
+  --cor-titulo-bloco: #173e5f;     /* usado como cor sólida em outros pontos */
+
+  /* Campo de resposta (verde) */
+  --cor-resposta-fundo: #f3faf6;
   --cor-resposta-borda: #2e9e63;
 
-  --raio: 8px;
+  /* Vidro: painéis translúcidos */
+  --cor-vidro: rgba(255, 255, 255, 0.66);
+  --cor-vidro-borda: rgba(255, 255, 255, 0.9);
+  --cor-sombra: rgba(8, 40, 46, 0.14);
+
+  /* Fundo da página: reflexos de cor + grade de papel milimetrado */
+  --cor-grade: rgba(11, 106, 115, 0.07);
+  --cor-reflexo-1: rgba(13, 107, 115, 0.26);
+  --cor-reflexo-2: rgba(23, 62, 95, 0.20);
+  --cor-sucesso: #2e9e63;
+
+  --fundo-padrao:
+    radial-gradient(58rem 34rem at 6% -8%, var(--cor-reflexo-1), transparent 62%),
+    radial-gradient(48rem 34rem at 100% 18%, var(--cor-reflexo-2), transparent 62%),
+    linear-gradient(var(--cor-grade) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--cor-grade) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--cor-fundo);
+
+  --raio: 14px;
   --largura-max: 820px;
-  --fonte-texto: "Segoe UI", system-ui, sans-serif;
-  --fonte-titulo: Georgia, "Times New Roman", serif;
+  --fonte-texto: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --fonte-titulo: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
 /* Tema escuro: ativado automaticamente conforme a preferência do sistema */
 @media (prefers-color-scheme: dark) {
   :root {
-    --cor-fundo: #0f1b1d;
-    --cor-superficie: #16282b;
+    --cor-fundo: #0c1719;
+    --cor-superficie: rgba(20, 38, 41, 0.82);
     --cor-texto: #e4f0ee;
     --cor-texto-suave: #9bb2b4;
     --cor-borda: #2b4448;
+
     --cor-destaque: #4cc0c9;
+    --cor-destaque-escuro: #a6e6ea;
+    --cor-destaque-suave: #17383c;
     --cor-sobre-destaque: #062124;
-    --cor-nota-fundo: #3b3310;
+    --cor-foco: rgba(76, 192, 201, 0.28);
+
+    --cor-nota-fundo: #3a3210;
     --cor-nota-texto: #f2e3a0;
+    --cor-nota-borda: #b8932a;
+
+    --cor-titulo-bloco-1: #17406a;
+    --cor-titulo-bloco-2: #0e5560;
     --cor-titulo-bloco: #1d4a6e;
-    --cor-resposta-fundo: #1a3329;
+
+    --cor-resposta-fundo: #172f29;
+
+    --cor-vidro: rgba(22, 40, 43, 0.7);
+    --cor-vidro-borda: rgba(76, 192, 201, 0.28);
+    --cor-sombra: rgba(0, 0, 0, 0.45);
+
+    --cor-grade: rgba(76, 192, 201, 0.06);
+    --cor-reflexo-1: rgba(76, 192, 201, 0.16);
+    --cor-reflexo-2: rgba(29, 74, 110, 0.42);
+    --cor-sucesso: #5fd18f;
   }
 }
 
@@ -64,9 +123,10 @@
 
 body {
   margin: 0;
-  background: var(--cor-fundo);
+  background: var(--fundo-padrao);
   color: var(--cor-texto);
   font: 1rem/1.55 var(--fonte-texto);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Foco visível para quem navega pelo teclado (acessibilidade) */
@@ -81,38 +141,53 @@ body {
 .pagina {
   max-width: var(--largura-max);
   margin: 0 auto;
-  /* padding-bottom grande: evita que a barra fixa cubra o último campo */
-  padding: 2rem 1rem 6rem;
+  /* padding-bottom grande: a barra flutuante não cobre o último campo */
+  padding: 2.75rem 1rem 8rem;
 }
 
 .cabecalho__titulo {
-  margin: 0 0 0.5rem;
-  font: 700 2rem/1.15 var(--fonte-titulo);
+  margin: 0 0 0.6rem;
+  font: 700 clamp(1.9rem, 4.5vw, 2.7rem) / 1.1 var(--fonte-titulo);
+  letter-spacing: -0.02em;
 }
 
 .cabecalho__meta {
+  margin: 0 0 1rem;
   color: var(--cor-texto-suave);
 }
 
+.cabecalho p {
+  max-width: 62ch;
+}
+
+/* Legenda: duas "pílulas" que explicam as cores do formulário */
 .legenda {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: 1rem 0 0;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+}
+
+.legenda__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem 0.3rem 0.5rem;
+  background: var(--cor-vidro);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
 }
 
 .legenda__cor {
-  display: inline-block;
-  width: 0.9rem;
-  height: 0.9rem;
-  margin-right: 0.4rem;
-  border-radius: 3px;
-  vertical-align: -1px;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
 }
-.legenda__cor--nota     { background: var(--cor-nota-fundo); }
+.legenda__cor--nota     { background: var(--cor-nota-borda); }
 .legenda__cor--resposta { background: var(--cor-resposta-borda); }
 
 
@@ -121,8 +196,15 @@ body {
 .identificacao {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin: 1.5rem 0;
+  gap: 1rem;
+  margin: 1.75rem 0;
+  padding: 1.1rem;
+  background: var(--cor-vidro);
+  border: 1px solid var(--cor-vidro-borda);
+  border-radius: var(--raio);
+  box-shadow: 0 8px 24px var(--cor-sombra);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .campo {
@@ -130,7 +212,7 @@ body {
 }
 
 .campo__rotulo {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
 }
 
@@ -138,86 +220,158 @@ body {
 .campo__entrada,
 .resposta {
   width: 100%;
-  margin-top: 0.3rem;
-  padding: 0.65rem 0.75rem;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.85rem;
   border: 1px solid var(--cor-borda);
-  border-radius: 6px;
+  border-radius: 10px;
   background: var(--cor-resposta-fundo);
   color: inherit;
   font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+/* Foco: anel suave em volta do campo (o outline fica transparente, mas existe
+   para aparecer em modo de alto contraste do Windows) */
+.campo__entrada:focus,
+.resposta:focus {
+  outline: 2px solid transparent;
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 4px var(--cor-foco);
+}
+
+::placeholder {
+  color: var(--cor-texto-suave);
+  opacity: 0.7;
 }
 
 
 /* 5. BLOCOS E PERGUNTAS
    -------------------------------------------------------------------------- */
+/* Cada bloco é uma "chapa de vidro" */
 .bloco {
-  margin: 1.5rem 0;
+  margin: 1.9rem 0;
   overflow: hidden; /* mantém os cantos arredondados nos filhos */
   background: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-vidro-borda);
   border-radius: var(--raio);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 14px 34px var(--cor-sombra);
 }
 
+/* Cabeçalho do bloco: gradiente azul para teal + régua de milímetros */
 .bloco__titulo {
+  position: relative;
+  overflow: hidden;
   margin: 0;
-  padding: 0.8rem 1.1rem;
-  background: var(--cor-titulo-bloco);
+  padding: 1.05rem 1.3rem 1.55rem;
+  background: linear-gradient(110deg, var(--cor-titulo-bloco-1), var(--cor-titulo-bloco-2));
   color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font: 600 1.15rem/1.3 var(--fonte-texto);
+  letter-spacing: 0.005em;
+}
+
+/* A régua: traços pequenos a cada 10px e traços grandes a cada 50px,
+   desenhados só com gradientes (sem imagem). */
+.bloco__titulo::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 11px;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.85) 1px, transparent 1px);
+  background-size: 10px 5px, 50px 11px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+
+/* Brilho diagonal, como o reflexo de uma luz na chapa de vidro */
+.bloco__titulo::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: 62%;
+  width: 22%;
+  height: 220%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: rotate(18deg);
+  pointer-events: none;
 }
 
 /* Faixa amarela com o que o app faz hoje */
 .bloco__nota {
   margin: 0;
-  padding: 0.75rem 1.1rem;
+  padding: 0.85rem 1.3rem;
   background: var(--cor-nota-fundo);
+  border-left: 5px solid var(--cor-nota-borda);
   color: var(--cor-nota-texto);
   font-size: 0.92rem;
 }
 
 .pergunta {
-  padding: 1rem 1.1rem;
+  padding: 1.15rem 1.3rem 1.3rem;
+  transition: background-color 0.15s ease;
 }
 /* Linha separadora entre perguntas consecutivas */
 .pergunta + .pergunta {
   border-top: 1px solid var(--cor-borda);
 }
+/* Realce suave na pergunta onde o cursor está (ou que está em foco) */
+.pergunta:hover,
+.pergunta:focus-within {
+  background: var(--cor-resposta-fundo);
+}
 
+/* Enunciado: número em "etiqueta" à esquerda, texto ao lado */
 .pergunta__enunciado {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
   font-weight: 600;
+  line-height: 1.45;
 }
 
 .pergunta__numero {
-  display: inline-block;
-  min-width: 2.2rem;
-  color: var(--cor-destaque);
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.45rem;
+  background: var(--cor-destaque-suave);
+  border-radius: 999px;
+  color: var(--cor-destaque-escuro);
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
-/* Campo de resposta: borda verde à esquerda identifica onde escrever */
+/* Campo de resposta: alinhado com o texto da pergunta, borda verde à esquerda */
 .resposta {
-  min-height: 5.5rem;
+  min-height: 5.75rem;
   resize: vertical;
   border-left: 4px solid var(--cor-resposta-borda);
 }
+.pergunta__enunciado + .resposta {
+  width: calc(100% - 2.65rem);
+  margin-left: 2.65rem;
+}
 .resposta--ampla {
-  min-height: 8rem;
+  min-height: 9rem;
 }
 
 
 /* 6. BARRA DE AÇÕES E BOTÕES
    -------------------------------------------------------------------------- */
+/* A barra ocupa a largura toda, mas só o painel de vidro interno recebe cliques */
 .barra {
   position: fixed;
   right: 0;
   bottom: 0;
   left: 0;
   z-index: 5;
-  padding: 0.7rem 1rem;
-  background: var(--cor-superficie);
-  border-top: 1px solid var(--cor-borda);
+  padding: 0 1rem 0.8rem;
+  pointer-events: none;
 }
 
 .barra__conteudo {
@@ -227,39 +381,74 @@ body {
   gap: 0.6rem;
   max-width: var(--largura-max);
   margin: 0 auto;
+  padding: 0.6rem 0.65rem 0.6rem 1.1rem;
+  background: var(--cor-vidro);
+  border: 1px solid var(--cor-vidro-borda);
+  border-radius: 16px;
+  box-shadow: 0 14px 36px var(--cor-sombra);
+  pointer-events: auto;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
 }
 
 .barra__progresso {
+  display: inline-flex;
   flex: 1;
-  min-width: 140px;
-  color: var(--cor-texto-suave);
+  align-items: center;
+  min-width: 150px;
   font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+/* Bolinha verde antes do contador */
+.barra__progresso::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.55rem;
+  background: var(--cor-resposta-borda);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--cor-foco);
 }
 
 .botao {
-  padding: 0.65rem 1.1rem;
+  padding: 0.7rem 1.2rem;
   border: 1px solid var(--cor-destaque);
-  border-radius: 6px;
+  border-radius: 10px;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
+.botao:hover {
+  transform: translateY(-1px);
+}
+.botao:active {
+  transform: translateY(0);
+}
+
 .botao--primario {
-  background: var(--cor-destaque);
+  background: linear-gradient(135deg, var(--cor-destaque), var(--cor-titulo-bloco-2));
+  border-color: transparent;
   color: var(--cor-sobre-destaque);
+  box-shadow: 0 6px 16px var(--cor-foco);
 }
+.botao--primario:hover {
+  box-shadow: 0 8px 20px var(--cor-foco);
+}
+
 .botao--secundario {
   background: transparent;
   color: var(--cor-destaque);
 }
-/* Permite usar <a class="botao"> (link) com a mesma aparência dos botões */
-a.botao {
-  display: inline-block;
-  text-decoration: none;
+.botao--secundario:hover {
+  background: var(--cor-destaque-suave);
 }
+
 .botao:disabled {
-  opacity: 0.6;
+  opacity: 0.65;
   cursor: wait;
+  transform: none;
 }
 
 
@@ -275,20 +464,155 @@ a.botao {
   padding: 1rem;
   background: var(--cor-nota-fundo);
   color: var(--cor-nota-texto);
-  border-radius: var(--raio);
+  border-radius: 10px;
 }
 
-/* Telas estreitas (celular): campos de identificação em uma coluna */
+/* Permite usar <a class="botao"> (link) com a mesma aparência dos botões */
+a.botao {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Telas estreitas (celular) */
 @media (max-width: 600px) {
+  .pagina {
+    padding-top: 1.75rem;
+  }
   .identificacao {
     grid-template-columns: 1fr;
   }
+  /* No celular a resposta usa a largura toda (sem recuo) */
+  .pergunta__enunciado + .resposta {
+    width: 100%;
+    margin-left: 0;
+  }
+  /* Contador numa linha própria; botões dividem a linha de baixo */
+  .barra__progresso {
+    flex-basis: 100%;
+  }
+  .barra__conteudo .botao {
+    flex: 1;
+  }
 }
 
-/* Respeita quem desativou animações no sistema (não usamos hoje; fica pronto) */
+/* Respeita quem desativou animações no sistema */
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+}
+
+
+/* 8. PÁGINA DE CONFIRMAÇÃO (obrigado.html)
+   Mesmo tema "vidro": painel translúcido sobre o fundo com reflexos.
+   -------------------------------------------------------------------------- */
+.pagina-confirmacao {
+  min-height: 100vh;
+  background: var(--fundo-padrao);
+}
+
+.confirmacao {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+}
+
+/* O painel de vidro */
+.confirmacao__vidro {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: 2.5rem 2rem 2rem;
+  overflow: hidden;
+  text-align: center;
+  background: var(--cor-vidro);
+  border: 1px solid var(--cor-vidro-borda);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px var(--cor-sombra);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Faixa diagonal de brilho, como o reflexo de uma luz em um vidro */
+.confirmacao__vidro::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -30%;
+  width: 45%;
+  height: 180%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+/* Ícone de confirmação: o traço do "check" se desenha uma vez ao abrir a página */
+.confirmacao__icone {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 1rem;
+}
+.confirmacao__circulo {
+  fill: none;
+  stroke: var(--cor-sucesso);
+  stroke-width: 3;
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+  animation: desenhar 0.7s ease-out forwards;
+}
+.confirmacao__check {
+  fill: none;
+  stroke: var(--cor-sucesso);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: desenhar 0.4s ease-out 0.6s forwards;
+}
+@keyframes desenhar {
+  to { stroke-dashoffset: 0; }
+}
+
+.confirmacao__titulo {
+  margin: 0 0 0.5rem;
+  font: 700 1.9rem/1.2 var(--fonte-titulo);
+}
+
+.confirmacao__texto {
+  margin: 0 auto 1.5rem;
+  max-width: 42ch;
+  color: var(--cor-texto-suave);
+}
+
+/* "O que acontece agora": é uma sequência, então usa lista numerada */
+.confirmacao__passos {
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.25rem 1rem 2.5rem;
+  text-align: left;
+  background: var(--cor-resposta-fundo);
+  border-left: 4px solid var(--cor-resposta-borda);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.confirmacao__passos li + li {
+  margin-top: 0.4rem;
+}
+
+.confirmacao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+/* Sem animação para quem prefere movimento reduzido: o ícone já aparece pronto */
+@media (prefers-reduced-motion: reduce) {
+  .confirmacao__circulo,
+  .confirmacao__check {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
